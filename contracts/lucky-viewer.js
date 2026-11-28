@@ -37,6 +37,7 @@ module.exports = function LuckyWinnner (input, settings = {}) {
   });
   machine.define('OP_FIND_WINNER', OP_FIND_WINNER);
   machine.settings.script = ['OP_FIND_WINNER'];
+  machine.state = { clock: machine.clock, contest };
 
   // Spawn threads
   machine.start();
