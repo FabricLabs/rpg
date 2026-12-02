@@ -59,8 +59,8 @@
   },
   "homepage": "https://github.com/FabricLabs/rpg#readme",
   "dependencies": {
-    "@fabric/core": "FabricLabs/fabric#feature/types",
-    "@fabric/http": "FabricLabs/fabric-http#feature/passport"
+    "@fabric/core": "FabricLabs/fabric#feature/bindings",
+    "@fabric/http": "FabricLabs/fabric-http#feature/bindings"
   },
   "devDependencies": {
     "buffer": "=6.0.3",
