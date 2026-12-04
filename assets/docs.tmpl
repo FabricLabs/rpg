@@ -14,6 +14,42 @@
   <body>
     <div id="main">
       <h1 class="page-title"><?js= title ?></h1>
+      <?js
+        var editFile = null;
+        var editMeta = null;
+        if (typeof docs !== 'undefined' && docs && docs.length) {
+          for (var editIndex = 0; editIndex < docs.length; editIndex++) {
+            var editDoc = docs[editIndex];
+            if (editDoc && editDoc.meta && editDoc.meta.filename && editDoc.kind !== 'source') {
+              editMeta = editDoc.meta;
+              break;
+            }
+          }
+        }
+        if (!editMeta && typeof title === 'string' && title.indexOf('Source: ') === 0) {
+          var sourcePath = title.slice('Source: '.length);
+          var sourceDocs = this.find({});
+          for (var sourceIndex = 0; sourceIndex < sourceDocs.length; sourceIndex++) {
+            if (sourceDocs[sourceIndex].meta && sourceDocs[sourceIndex].meta.shortpath === sourcePath) {
+              editMeta = sourceDocs[sourceIndex].meta;
+              break;
+            }
+          }
+        }
+        if (editMeta && editMeta.filename) {
+          var editPath = process.getBuiltinModule('path');
+          var repoRoot = env.opts.configure ? editPath.dirname(editPath.resolve(env.pwd, env.opts.configure)) : env.pwd;
+          editFile = editPath.relative(repoRoot, editPath.resolve(env.pwd, editMeta.path && editMeta.path !== 'null' ? editMeta.path : '', editMeta.filename));
+        }
+        var editHref = null;
+        if (editFile && env && env.conf && env.conf.source) {
+          var editRoot = String(env.conf.source).replace(/\/+$/, '').replace(/\.git$/, '')
+          var editBranch = env.conf.branch || 'master';
+          editHref = editRoot + '/edit/' + editBranch + '/' + String(editFile).replace(/\\/g, '/').replace(/^\//, '');
+        }
+      ?>
+      <?js if (editHref) { ?><p><a href="<?js= editHref ?>">Edit this page</a></p><?js } ?>
+
       <?js= content ?>
     </div>
     <nav><?js= this.nav ?></nav>
